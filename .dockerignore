@@ -1,0 +1,10 @@
+.venv
+.env
+node_modules
+**/node_modules
+frontend/dist
+**/__pycache__
+.pytest_cache
+test-results
+flask_backend/uploads
+flask_backend/*.sqlite3
