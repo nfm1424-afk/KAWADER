@@ -1,0 +1,11 @@
+.venv/
+.env
+node_modules
+dist
+__pycache__/
+.pytest_cache/
+flask_backend/uploads/
+flask_backend/*.sqlite3
+test-results/
+playwright-report/
+.idea/
