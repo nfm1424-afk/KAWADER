@@ -1,0 +1,41 @@
+# Python project (backend + AI engine): name, required Python version and libraries.
+# Install: uv sync     (creates .venv)
+[project]
+name = "kawader-api"
+version = "0.1.0"
+description = "Flask REST API and matching engine for Kawader smart recruitment"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "anthropic>=0.40",            # optional Claude explanations (ANTHROPIC_API_KEY)
+    "flask>=3.0",                 # API framework
+    "flask-sqlalchemy>=3.1",      # PostgreSQL access
+    "flask-cors>=4.0",            # allow the website origin
+    "pyjwt>=2.8",                 # login tokens (JWT)
+    "psycopg[binary]>=3.2",       # PostgreSQL driver
+    "pymongo>=4.6",               # optional MongoDB store (only used when MONGO_URI is set)
+    "python-dotenv>=1.0.0",       # read the .env file
+    "waitress>=3.0",              # production server (works on Windows and Linux)
+    "pdfplumber>=0.11",           # PDF text extraction
+    "python-docx>=1.1",           # DOCX text extraction
+    "scikit-learn>=1.5",          # stopwords and TF-IDF fallback
+    "numpy>=1.26",
+    "sentence-transformers>=3.0", # SBERT embeddings (all-MiniLM-L6-v2)
+    "torch>=2.3",                 # CPU is enough
+    "spacy>=3.8,<3.9",            # lemmatisation and name extraction
+    "en-core-web-sm",             # spaCy English model
+    "pytest>=8.0",                # tests
+    "mongomock>=4.1",             # tests: fake MongoDB
+]
+
+# On Linux (Docker) PyPI's torch pulls several GB of CUDA libraries; the CPU build is enough.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[tool.pytest.ini_options]
+testpaths = ["flask_backend/tests"]

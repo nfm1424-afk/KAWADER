@@ -1,0 +1,50 @@
+# Run the whole project with one command: docker compose up --build
+# Then open http://localhost:8081
+# Local use only: the passwords/secrets below are placeholders and the port is bound to localhost.
+# Set your own SECRET_KEY / JWT_SECRET in .env before exposing the app anywhere else.
+# Optional MongoDB for CV text/embeddings: docker compose --profile mongo up --build
+#   with MONGO_URI=mongodb://mongo:27017 in .env (otherwise everything is stored in PostgreSQL).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: kawader
+      POSTGRES_PASSWORD: kawader_local_only
+      POSTGRES_DB: kawader
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kawader -d kawader"]
+      interval: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    profiles: ["mongo"]
+    volumes:
+      - mongo-data:/data/db
+
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8081:8081"
+    environment:
+      DATABASE_URL: postgresql://kawader:kawader_local_only@db:5432/kawader
+      SECRET_KEY: ${SECRET_KEY:-docker-local-only-secret-key-0123456789abcdef}
+      JWT_SECRET: ${JWT_SECRET:-docker-local-only-jwt-secret-0123456789abcdef}
+      MONGO_URI: ${MONGO_URI:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      # The image has no .env: settings come only from this file.
+      KAWADER_SKIP_DOTENV: "1"
+    volumes:
+      # Uploads and the downloaded SBERT model survive restarts.
+      - app-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  mongo-data:
+  app-data:

@@ -1,0 +1,14 @@
+# Only install npm package versions that have been public for at least 1 day (supply-chain defence).
+minimumReleaseAge: 1440
+
+packages:
+  - frontend
+
+# Packages allowed to run install/build scripts (pnpm 11+ reads allowBuilds, pnpm 10 onlyBuiltDependencies).
+allowBuilds:
+  '@fortawesome/fontawesome-free': false  # install script only prints a banner
+  esbuild: true
+
+onlyBuiltDependencies:
+  - esbuild
+
