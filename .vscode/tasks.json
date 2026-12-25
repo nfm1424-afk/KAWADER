@@ -1,0 +1,59 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Install Python packages",
+      "type": "shell",
+      "command": "uv sync",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Install web packages",
+      "type": "shell",
+      "command": "pnpm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Create database (once)",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe scripts\\create_db.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run API (8081)",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe -m waitress --host=127.0.0.1 --port=8081 --threads=4 --call flask_backend:create_app",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "servers" }
+    },
+    {
+      "label": "Run Web (5174)",
+      "type": "shell",
+      "command": "pnpm --filter @workspace/kawader-web run dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "servers" }
+    },
+    {
+      "label": "Run API + Web",
+      "dependsOn": ["Run API (8081)", "Run Web (5174)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: backend",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe -m pytest -q",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: browser (builds the web first)",
+      "type": "shell",
+      "command": "pnpm run build; node_modules\\.bin\\playwright test",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
