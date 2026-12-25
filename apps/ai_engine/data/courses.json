@@ -1,0 +1,16 @@
+{
+  "python": "https://www.coursera.org/courses?query=python",
+  "java": "https://www.coursera.org/courses?query=java",
+  "javascript": "https://www.coursera.org/courses?query=javascript",
+  "react": "https://www.coursera.org/courses?query=react",
+  "django": "https://www.coursera.org/courses?query=django",
+  "sql": "https://www.coursera.org/courses?query=sql",
+  "docker": "https://www.coursera.org/courses?query=docker",
+  "kubernetes": "https://www.coursera.org/courses?query=kubernetes",
+  "aws": "https://www.coursera.org/courses?query=aws",
+  "machine learning": "https://www.coursera.org/courses?query=machine%20learning",
+  "deep learning": "https://www.coursera.org/courses?query=deep%20learning",
+  "nlp": "https://www.coursera.org/courses?query=nlp",
+  "git": "https://www.coursera.org/courses?query=git",
+  "project management": "https://www.coursera.org/courses?query=project%20management"
+}
