@@ -1,0 +1,36 @@
+/* Layout: <body> is the flex container of the sidebar and the main area. */
+#root { display: contents; }
+.k-home, .k-pub, .k-login, .k-register { width: 100%; }
+.k-register { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; background: #080f1f; color: #f1f5f9; font-family: 'Inter', sans-serif; }
+.k-register .register-wrap { width: 100%; }
+.pub-flash { position: relative; z-index: 2; }
+.k-pub .btn-close { filter: invert(1); }
+
+/* language + theme switches */
+.site-controls { display: inline-flex; gap: 8px; align-items: center; }
+.site-controls--float { position: fixed; top: 16px; inset-inline-end: 16px; z-index: 50; }
+.site-ctl { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3); background: transparent; color: inherit; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; line-height: 1; }
+.site-ctl:hover { border-color: #6366f1; color: #6366f1; }
+.k-home .site-ctl, .k-pub .site-ctl { color: var(--sub, #94a3b8); }
+.k-register .site-ctl, .k-login .site-ctl { color: #94a3b8; }
+[data-theme="light"] .k-register .site-ctl, [data-theme="light"] .k-login .site-ctl, [data-theme="light"] .k-pub .site-ctl { color: #475569; }
+
+/* Arabic / RTL */
+[dir="rtl"] body { font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif; }
+[dir="rtl"] .sidebar { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--border); }
+[dir="rtl"] .main-wrapper { margin-left: 0; margin-right: var(--sidebar-w); }
+@media (max-width: 991px) {
+  [dir="rtl"] .sidebar { transform: translateX(100%); }
+  [dir="rtl"] .sidebar.open { transform: translateX(0); }
+  [dir="rtl"] .main-wrapper { margin-right: 0; }
+}
+[dir="rtl"] .me-1 { margin-right: 0 !important; margin-left: .25rem !important; }
+[dir="rtl"] .me-2 { margin-right: 0 !important; margin-left: .5rem !important; }
+[dir="rtl"] .ms-2 { margin-left: 0 !important; margin-right: .5rem !important; }
+[dir="rtl"] .ms-3 { margin-left: 0 !important; margin-right: 1rem !important; }
+[dir="rtl"] .ms-auto { margin-left: 0 !important; margin-right: auto !important; }
+[dir="rtl"] .fa-arrow-left::before { content: "\f061"; }
+[dir="rtl"] .fa-chevron-right::before { content: "\f053"; }
+[dir="rtl"] .data-table th, [dir="rtl"] .data-table td, [dir="rtl"] .cmp-table th:first-child, [dir="rtl"] .cmp-table td:first-child { text-align: right; }
+[dir="rtl"] .k-register .field-icon-wrap .form-control { padding-right: 38px; padding-left: 12px; }
+[dir="rtl"] .k-register .field-icon { left: auto; right: 14px; }
